@@ -1,0 +1,47 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="#1967d2" opacity="0.1" stroke="#1967d2" stroke-width="2"/>
+  
+  <!-- Main circle background -->
+  <circle cx="100" cy="100" r="85" fill="#1967d2"/>
+  
+  <!-- Left building (represents Palembang architecture) -->
+  <rect x="40" y="85" width="30" height="50" fill="#fff" rx="2"/>
+  <rect x="42" y="87" width="8" height="10" fill="#1967d2"/>
+  <rect x="52" y="87" width="8" height="10" fill="#1967d2"/>
+  <rect x="62" y="87" width="8" height="10" fill="#1967d2"/>
+  <rect x="42" y="100" width="8" height="10" fill="#1967d2"/>
+  <rect x="52" y="100" width="8" height="10" fill="#1967d2"/>
+  <rect x="62" y="100" width="8" height="10" fill="#1967d2"/>
+  <rect x="42" y="113" width="8" height="10" fill="#1967d2"/>
+  <rect x="52" y="113" width="8" height="10" fill="#1967d2"/>
+  <rect x="62" y="113" width="8" height="10" fill="#1967d2"/>
+  
+  <!-- Roof left building -->
+  <polygon points="40,85 55,70 70,85" fill="#ff6b6b"/>
+  
+  <!-- Right building (represents growth/work) -->
+  <rect x="130" y="75" width="30" height="60" fill="#fff" rx="2"/>
+  <rect x="132" y="77" width="8" height="10" fill="#1967d2"/>
+  <rect x="142" y="77" width="8" height="10" fill="#1967d2"/>
+  <rect x="152" y="77" width="8" height="10" fill="#1967d2"/>
+  <rect x="132" y="90" width="8" height="10" fill="#1967d2"/>
+  <rect x="142" y="90" width="8" height="10" fill="#1967d2"/>
+  <rect x="152" y="90" width="8" height="10" fill="#1967d2"/>
+  <rect x="132" y="103" width="8" height="10" fill="#1967d2"/>
+  <rect x="142" y="103" width="8" height="10" fill="#1967d2"/>
+  <rect x="152" y="103" width="8" height="10" fill="#1967d2"/>
+  <rect x="132" y="116" width="8" height="10" fill="#1967d2"/>
+  <rect x="142" y="116" width="8" height="10" fill="#1967d2"/>
+  <rect x="152" y="116" width="8" height="10" fill="#1967d2"/>
+  
+  <!-- Roof right building -->
+  <polygon points="130,75 145,55 160,75" fill="#ffc107"/>
+  
+  <!-- Arrow/Growth indicator in middle -->
+  <line x1="75" y1="100" x2="125" y2="100" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="125,100 118,95 118,105" fill="#fff"/>
+  
+  <!-- Bottom text area (will be replaced by text in HTML) -->
+  <circle cx="100" cy="165" r="20" fill="#fff" opacity="0.2"/>
+</svg>

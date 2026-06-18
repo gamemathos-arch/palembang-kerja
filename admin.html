@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Admin Panel - Daftar Pelamar</title>
+        <link href="styles.css" rel="stylesheet">
+        <style>
+            .admin-container {
+                min-height: 100vh;
+                background: #f4f6f8;
+                padding: 32px 24px;
+            }
+
+            .admin-header {
+                max-width: 1200px;
+                margin: 0 auto 32px;
+                padding: 24px 26px;
+                background: #fff;
+                border-radius: 18px;
+                border: 1px solid #e0e6ef;
+                box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+            }
+
+            .admin-header h1 {
+                margin: 0 0 8px;
+                font-size: 32px;
+                color: #2c3e50;
+            }
+
+            .admin-header p {
+                margin: 0;
+                color: #606f85;
+            }
+
+            .auth-section {
+                max-width: 400px;
+                margin: 32px auto;
+                padding: 32px;
+                background: #fff;
+                border-radius: 18px;
+                border: 1px solid #e0e6ef;
+                box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+            }
+
+            .auth-section h2 {
+                margin: 0 0 24px;
+                font-size: 24px;
+                color: #2c3e50;
+                text-align: center;
+            }
+
+            .auth-section .form-group {
+                margin-bottom: 16px;
+            }
+
+            .auth-section input {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .auth-section .btn-submit {
+                width: 100%;
+            }
+
+            .applications-list {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .application-card {
+                background: #fff;
+                border-radius: 18px;
+                border: 1px solid #e0e6ef;
+                padding: 24px 26px;
+                margin-bottom: 20px;
+                box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+            }
+
+            .application-card h3 {
+                margin: 0 0 16px;
+                font-size: 20px;
+                color: #2c3e50;
+                border-bottom: 2px solid #1967d2;
+                padding-bottom: 12px;
+            }
+
+            .application-field {
+                margin-bottom: 16px;
+            }
+
+            .application-field label {
+                font-weight: 600;
+                color: #2c3e50;
+                display: block;
+                margin-bottom: 6px;
+                font-size: 14px;
+            }
+
+            .application-field p {
+                margin: 0;
+                color: #556174;
+                line-height: 1.6;
+                padding: 10px 12px;
+                background: #f8fbff;
+                border-radius: 8px;
+            }
+
+            .application-meta {
+                font-size: 13px;
+                color: #888;
+                margin-top: 12px;
+                padding-top: 12px;
+                border-top: 1px solid #e0e6ef;
+            }
+
+            .empty-message {
+                text-align: center;
+                padding: 48px 24px;
+                background: #fff;
+                border-radius: 18px;
+                border: 1px solid #e0e6ef;
+                color: #606f85;
+            }
+
+            .btn-logout {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 10px 16px;
+                background: #dc3545;
+                color: #fff;
+                border: none;
+                border-radius: 8px;
+                font-size: 14px;
+                cursor: pointer;
+                z-index: 100;
+            }
+
+            .btn-logout:hover {
+                background: #c82333;
+            }
+
+            .btn-clear-all {
+                margin-bottom: 24px;
+                padding: 12px 20px;
+                background: #ffc107;
+                color: #333;
+                border: none;
+                border-radius: 10px;
+                font-size: 14px;
+                cursor: pointer;
+                font-weight: 500;
+            }
+
+            .btn-clear-all:hover {
+                background: #ffb300;
+            }
+
+            .no-data-message {
+                text-align: center;
+                padding: 40px 24px;
+                color: #606f85;
+                font-size: 16px;
+            }
+
+            .pdf-section {
+                background: #f0f4ff;
+                padding: 12px 14px;
+                border-radius: 8px;
+                border: 1px solid #d4e0ff;
+                margin-top: 8px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .pdf-info {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .pdf-icon {
+                font-size: 18px;
+            }
+
+            .pdf-name {
+                color: #1967d2;
+                font-weight: 500;
+                word-break: break-word;
+            }
+
+            .btn-download-pdf {
+                padding: 8px 14px;
+                background: #1967d2;
+                color: #fff;
+                border: none;
+                border-radius: 6px;
+                font-size: 13px;
+                cursor: pointer;
+                white-space: nowrap;
+                transition: background 0.2s;
+            }
+
+            .btn-download-pdf:hover {
+                background: #1557c0;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="admin-container">
+            <!-- Login Section (Hidden after login) -->
+            <div id="loginSection" class="auth-section">
+                <h2>Login Admin</h2>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminPassword">Kata Sandi Admin:</label>
+                        <input type="password" id="adminPassword" required placeholder="Masukkan kata sandi admin">
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+                <div id="loginMessage" class="form-message"></div>
+            </div>
+
+            <!-- Admin Dashboard (Hidden before login) -->
+            <div id="adminDashboard" style="display: none;">
+                <button class="btn-logout" onclick="logoutAdmin()">Logout</button>
+                <div class="admin-header">
+                    <h1>Panel Admin</h1>
+                    <p>Daftar Pelamar Lowongan Kerja</p>
+                </div>
+
+                <div class="applications-list">
+                    <button class="btn-clear-all" onclick="clearAllApplications()">Hapus Semua Data</button>
+                    <div id="applicationsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const ADMIN_PASSWORD = 'admin123'; // Ganti dengan kata sandi yang aman
+
+            // Check if admin is already logged in
+            window.addEventListener('load', () => {
+                if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+                    showAdminDashboard();
+                }
+            });
+
+            document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const password = document.getElementById('adminPassword').value;
+                const loginMessage = document.getElementById('loginMessage');
+
+                if (password === ADMIN_PASSWORD) {
+                    sessionStorage.setItem('adminLoggedIn', 'true');
+                    showAdminDashboard();
+                    document.getElementById('adminLoginForm').reset();
+                } else {
+                    loginMessage.textContent = 'Kata sandi salah! Silakan coba lagi.';
+                    loginMessage.classList.add('error');
+                    loginMessage.classList.remove('success');
+                    loginMessage.style.display = 'block';
+                }
+            });
+
+            function showAdminDashboard() {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                displayApplications();
+            }
+
+            function displayApplications() {
+                const applications = JSON.parse(localStorage.getItem('jobApplications') || '[]');
+                const list = document.getElementById('applicationsList');
+
+                if (applications.length === 0) {
+                    list.innerHTML = '<div class="no-data-message">Belum ada pelamar yang mendaftar.</div>';
+                    return;
+                }
+
+                list.innerHTML = applications.map((app, index) => `
+                    <div class="application-card">
+                        <h3>Pelamar #${applications.length - index}</h3>
+                        <div class="application-field">
+                            <label>Nama Perusahaan:</label>
+                            <p>${escapeHtml(app.companyName)}</p>
+                        </div>
+                        <div class="application-field">
+                            <label>Tentang Perusahaan:</label>
+                            <p>${escapeHtml(app.companyAbout)}</p>
+                        </div>
+                        <div class="application-field">
+                            <label>Alamat Perusahaan:</label>
+                            <p>${escapeHtml(app.companyAddress)}</p>
+                        </div>
+                        <div class="application-field">
+                            <label>Lowongan Kerja yang Dicari:</label>
+                            <p>${escapeHtml(app.jobPosition)}</p>
+                        </div>
+                        <div class="application-field">
+                            <label>Kontak/Email untuk Pelamar:</label>
+                            <p><a href="mailto:${escapeHtml(app.contactEmail)}">${escapeHtml(app.contactEmail)}</a></p>
+                        </div>
+                        <div class="application-field">
+                            <label>Deskripsi Pekerjaan (Job Desk):</label>
+                            <p>${escapeHtml(app.jobDesk)}</p>
+                        </div>
+                        <div class="application-field">
+                            <label>Syarat Pelamar:</label>
+                            <p>${escapeHtml(app.requirementsPelamar)}</p>
+                        </div>
+                        ${app.pdfFile ? `
+                            <div class="application-field">
+                                <label>File PDF yang Diupload:</label>
+                                <div class="pdf-section">
+                                    <div class="pdf-info">
+                                        <span class="pdf-icon">📄</span>
+                                        <span class="pdf-name">${escapeHtml(app.pdfFileName)}</span>
+                                    </div>
+                                    <button type="button" class="btn-download-pdf" onclick="downloadPDF('${btoa(index)}', '${escapeHtml(app.pdfFileName)}')">Download</button>
+                                </div>
+                            </div>
+                        ` : ''}
+                        <div class="application-meta">
+                            <strong>Waktu Pengiriman:</strong> ${escapeHtml(app.timestamp)}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function clearAllApplications() {
+                if (confirm('Apakah Anda yakin ingin menghapus SEMUA data pelamar? Tindakan ini tidak dapat dibatalkan!')) {
+                    localStorage.removeItem('jobApplications');
+                    displayApplications();
+                    alert('Semua data pelamar telah dihapus.');
+                }
+            }
+
+            function logoutAdmin() {
+                sessionStorage.removeItem('adminLoggedIn');
+                document.getElementById('loginSection').style.display = 'block';
+                document.getElementById('adminDashboard').style.display = 'none';
+                document.getElementById('adminLoginForm').reset();
+            }
+
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            function downloadPDF(encodedIndex, fileName) {
+                const index = parseInt(atob(encodedIndex));
+                const applications = JSON.parse(localStorage.getItem('jobApplications') || '[]');
+                const app = applications[index];
+
+                if (app && app.pdfFile) {
+                    const link = document.createElement('a');
+                    link.href = app.pdfFile;
+                    link.download = fileName || 'document.pdf';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+            }
+        </script>
+    </body>
+</html>

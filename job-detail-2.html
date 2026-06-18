@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Lowongan 2 - Palembang Kerja</title>
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body data-page-id="job-detail-2">
+        <button class="toggle-button" id="toggleSidebar">☰</button>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="85" fill="#1967d2"/>
+                        <rect x="40" y="85" width="30" height="50" fill="#fff" rx="2"/>
+                        <polygon points="40,85 55,70 70,85" fill="#ff6b6b"/>
+                        <rect x="130" y="75" width="30" height="60" fill="#fff" rx="2"/>
+                        <polygon points="130,75 145,55 160,75" fill="#ffc107"/>
+                        <line x1="75" y1="100" x2="125" y2="100" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                        <polygon points="125,100 118,95 118,105" fill="#fff"/>
+                    </svg>
+                </div>
+                <div class="sidebar-title">
+                    <h1>Palembang Kerja</h1>
+                    <p>Portal Lowongan Kerja</p>
+                </div>
+            </div>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Cari menu..."
+                aria-label="Cari menu"
+            />
+            <div class="menu" id="menuOptions"></div>
+        </aside>
+        <div class="overlay" id="overlay"></div>
+
+        <main class="content" id="mainContent">
+            <div class="page-header">
+                <div class="title-row">
+                    <span class="title-icon">★</span>
+                    <h2>Lowongan Pekerjaan 2: Social Media Specialist</h2>
+                </div>
+                <p>Contoh halaman lowongan pekerjaan yang menampilkan informasi perusahaan, formasi, syarat pelamar, dan kontak email.</p>
+            </div>
+
+            <div class="page-content" id="pageContent">
+                <div class="job-detail-card">
+                    <div class="job-image">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Kantor Perusahaan" />
+                    </div>
+                    <div class="job-info">
+                        <h3>PT Palembang Digital Solusi</h3>
+                        <p class="company-description">PT Palembang Digital Solusi adalah perusahaan teknologi yang bergerak di bidang solusi digital untuk UMKM, e-commerce, dan pemasaran lokal. Kami fokus membantu bisnis tumbuh melalui strategi digital, pengembangan aplikasi, dan kampanye pemasaran terintegrasi.</p>
+                        <div class="job-sections">
+                            <div class="job-section">
+                                <h4>Formasi yang Dicari</h4>
+                                <ul>
+                                    <li>Social Media Specialist</li>
+                                    <li>Community Manager</li>
+                                    <li>Content Strategist</li>
+                                </ul>
+                            </div>
+                            <div class="job-section">
+                                <h4>Syarat Pelamar</h4>
+                                <ul>
+                                    <li>Pengalaman 2+ tahun mengelola akun media sosial profesional</li>
+                                    <li>Memiliki portofolio konten kreatif</li>
+                                    <li>Mahir menggunakan platform iklan media sosial</li>
+                                    <li>Analitis dan paham tren digital</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="contact-email">
+                            <strong>Email Kontak Perusahaan:</strong>
+                            <a href="mailto:recruitment@palembangkerja.co.id">recruitment@palembangkerja.co.id</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="result">Halaman detail lowongan siap dilihat di bawah.</div>
+            <div class="content-slider">
+                <div class="slider-window">
+                    <div class="slider-track" id="sliderTrack">
+                        <article class="slide" data-slide-title="Manfaat Bergabung" data-slide-text="Bergabung dengan tim kami dan dapatkan peluang pengembangan karir serta pelatihan profesional.">
+                            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1040&q=80" alt="Manfaat" />
+                            <h3>Manfaat Bergabung</h3>
+                            <p>Dapatkan peluang pengembangan karir, pelatihan, dan lingkungan kerja yang suportif.</p>
+                            <a href="#" class="slide-link">Buka halaman ini</a>
+                        </article>
+                        <article class="slide" data-slide-title="Proyek Unggulan" data-slide-text="Bergabung pada proyek digitalisasi UMKM dan pemasaran kota Palembang yang berdampak luas.">
+                            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1040&q=80" alt="Proyek" />
+                            <h3>Proyek Unggulan</h3>
+                            <p>Terlibat dalam proyek digitalisasi UMKM dan kampanye pemasaran kota Palembang.</p>
+                            <a href="#" class="slide-link">Buka halaman ini</a>
+                        </article>
+                        <article class="slide" data-slide-title="Tim Kreatif" data-slide-text="Bekerja bersama tim kreatif yang dinamis dan profesional untuk menciptakan konten berkelas.">
+                            <img src="https://images.unsplash.com/photo-1508830524289-0adcbe822b40?auto=format&fit=crop&w=1040&q=80" alt="Tim" />
+                            <h3>Tim Kreatif</h3>
+                            <p>Bekerja bersama tim kreatif yang dinamis untuk menghasilkan kampanye berkualitas.</p>
+                            <a href="#" class="slide-link">Buka halaman ini</a>
+                        </article>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button type="button" id="prevSlide">‹ Sebelumnya</button>
+                    <div class="slider-dots" id="sliderDots"></div>
+                    <button type="button" id="nextSlide">Berikutnya ›</button>
+                </div>
+            </div>
+            <footer class="page-footer">
+                <span>© 2026 Palembang Kerja. Semua hak dilindungi.</span>
+                <span><a href="#">Syarat & Ketentuan</a> · <a href="#">Privasi</a></span>
+            </footer>
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>

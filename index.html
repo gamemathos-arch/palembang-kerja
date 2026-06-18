@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Beranda - Multipage</title>
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body data-page-id="home">
+        <button class="toggle-button" id="toggleSidebar">☰</button>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="85" fill="#1967d2"/>
+                        <rect x="40" y="85" width="30" height="50" fill="#fff" rx="2"/>
+                        <polygon points="40,85 55,70 70,85" fill="#ff6b6b"/>
+                        <rect x="130" y="75" width="30" height="60" fill="#fff" rx="2"/>
+                        <polygon points="130,75 145,55 160,75" fill="#ffc107"/>
+                        <line x1="75" y1="100" x2="125" y2="100" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                        <polygon points="125,100 118,95 118,105" fill="#fff"/>
+                    </svg>
+                </div>
+                <div class="sidebar-title">
+                    <h1>Palembang Kerja</h1>
+                    <p>Portal Lowongan Kerja</p>
+                </div>
+            </div>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Cari menu..."
+                aria-label="Cari menu"
+            />
+            <div class="menu" id="menuOptions"></div>
+        </aside>
+        <div class="overlay" id="overlay"></div>
+
+        <main class="content" id="mainContent">
+            <div class="top-right-search">
+                <label for="jobSearchInput" class="visually-hidden">Cari lowongan</label>
+                <input type="search" id="jobSearchInput" placeholder="Cari lowongan..." aria-label="Cari lowongan" />
+                <button type="button" id="jobSearchButton">Cari</button>
+            </div>
+            <div class="page-header">
+                <div class="title-row">
+                    <span class="title-icon">★</span>
+                    <h2>Selamat Datang di Halaman Beranda</h2>
+                </div>
+                <p>Di sini Anda dapat melihat ringkasan informasi, fitur penting, dan navigasi cepat untuk menjelajahi konten situs.</p>
+            </div>
+            <div class="page-content" id="pageContent">
+                <h3>Informasi Utama</h3>
+                <p>Halaman ini menampilkan konten dinamis yang bisa berubah sesuai pilihan menu atau slide yang Anda buka. Tujuannya adalah memberi pengalaman interaktif dengan informasi yang jelas dan mudah dipahami.</p>
+                <p>Gunakan menu di sisi kiri untuk memilih topik utama, atau klik tombol "Buka halaman ini" di slide untuk memuat konten detail pada area ini.</p>
+                <ul>
+                    <li><strong>Beranda:</strong> Ringkasan utama situs.</li>
+                    <li><strong>Profil:</strong> Informasi tentang organisasi atau tim.</li>
+                    <li><strong>Layanan:</strong> Fitur yang tersedia dan cara kerja.</li>
+                    <li><strong>Kontak:</strong> Cara menghubungi atau meminta bantuan.</li>
+                </ul>
+                <p>Konten ini dapat diperluas dengan gambar, tautan, atau fitur lain yang Anda butuhkan untuk membuat halaman lebih informatif.</p>
+
+            </div>
+
+            <section class="job-preview-grid" id="jobPreviewGrid"></section>
+            <div class="job-preview-pagination" id="jobPreviewPagination">
+                <button type="button" id="prevPreviewPage">‹ Sebelumnya</button>
+                <span id="previewPageInfo">Halaman 1 dari 1</span>
+                <button type="button" id="nextPreviewPage">Berikutnya ›</button>
+            </div>
+
+            <div id="result">Tekan tombol menu untuk membuka slide bar dan pilih opsi.</div>
+            <div class="content-slider">
+                <div class="slider-window">
+                    <div class="slider-track" id="sliderTrack">
+                        <article class="slide" data-slide-title="Marketing Specialist" data-slide-text="Buka lowongan Marketing Specialist yang mencari pengalaman digital dan kemampuan pemasaran.">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1040&q=80" alt="Marketing Specialist" />
+                            <h3>Marketing Specialist</h3>
+                            <p>Buka lowongan Marketing Specialist yang mencari pengalaman digital dan kemampuan pemasaran.</p>
+                            <a href="job-detail.html" class="slide-link direct-link">Buka lowongan</a>
+                        </article>
+                        <article class="slide" data-slide-title="Marketing Specialist 1" data-slide-text="Salinan halaman lowongan Marketing Specialist untuk melihat variasi konten detail.">
+                            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1040&q=80" alt="Marketing copy" />
+                            <h3>Marketing Specialist 1</h3>
+                            <p>Salinan halaman lowongan Marketing Specialist dengan detail pekerjaan dan syarat pelamar.</p>
+                            <a href="job-detail-1.html" class="slide-link direct-link">Buka lowongan</a>
+                        </article>
+                        <article class="slide" data-slide-title="Social Media Specialist" data-slide-text="Lihat lowongan Social Media Specialist untuk pengelolaan konten dan kampanye sosial media.">
+                            <img src="https://images.unsplash.com/photo-1508830524289-0adcbe822b40?auto=format&fit=crop&w=1040&q=80" alt="Social Media Specialist" />
+                            <h3>Social Media Specialist</h3>
+                            <p>Lihat lowongan Social Media Specialist untuk pengelolaan konten dan kampanye sosial media.</p>
+                            <a href="job-detail-2.html" class="slide-link direct-link">Buka lowongan</a>
+                        </article>
+                        <article class="slide" data-slide-title="UI/UX Designer" data-slide-text="Buka detail lowongan UI/UX Designer untuk desain aplikasi web dan mobile.">
+                            <img src="https://images.unsplash.com/photo-1508830524289-0adcbe822b40?auto=format&fit=crop&w=1040&q=80" alt="UI UX Designer" />
+                            <h3>UI/UX Designer</h3>
+                            <p>Buka detail lowongan UI/UX Designer untuk desain aplikasi web dan mobile.</p>
+                            <a href="job-detail-3.html" class="slide-link direct-link">Buka lowongan</a>
+                        </article>
+                        <article class="slide" data-slide-title="Backend Developer" data-slide-text="Buka lowongan Backend Developer untuk membangun API, server, dan basis data.">
+                            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1040&q=80" alt="Backend Developer" />
+                            <h3>Backend Developer</h3>
+                            <p>Buka lowongan Backend Developer untuk membangun API, server, dan basis data.</p>
+                            <a href="job-detail-4.html" class="slide-link direct-link">Buka lowongan</a>
+                        </article>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button type="button" id="prevSlide">‹ Sebelumnya</button>
+                    <div class="slider-dots" id="sliderDots"></div>
+                    <button type="button" id="nextSlide">Berikutnya ›</button>
+                </div>
+            </div>
+            <footer class="page-footer">
+                <span>© 2026 Nama Perusahaan. Semua hak dilindungi.</span>
+                <span><a href="#">Syarat & Ketentuan</a> · <a href="#">Privasi</a></span>
+            </footer>
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>
